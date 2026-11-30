@@ -212,7 +212,7 @@ const SHOPIFY={domain:'',token:'',collection:'',handles:[]};
 const HERO_URL='https://res.cloudinary.com/v87nlk9h/video/upload/v1795090047/WEBSITE_VIDEO.mp4'; /* Easiest: paste one full Cloudinary video link here (ending .mp4). It plays muted and loops forever. */
 const HERO_CLOUD={cloud:'v87nlk9h',clips:[]};
 /* Gallery from a Google Drive folder: public folder ID + Drive API key. Newest photos show first. Add or remove photos in the folder and the site updates itself (on refresh, or within 10 minutes). Name files "Name - celebrity - Piece worn.jpg" or "Name - customer - Piece worn.jpg". */
-const GALLERY={folderId:'1kHzC0_ZAFEiWihM01ppN4KIalvP3ci9p',apiKey:'AIzaSyCZK1E8_vi4cw8ycqBov39v7I1EPXW3FPo'}; /* apiKey: paste a Google Drive API key here (Google Cloud Console > Enable Drive API > Credentials > API key). Folder must be shared as Anyone with the link: Viewer. */
+const GALLERY={folderId:'1kHzC0_ZAFEiWihM01ppN4KIalvP3ci9p',apiKey:'AIzaSyCXhW8dn_Zby5VpVb4vkPm_uf8n4UCdDqE'}; /* apiKey: paste a Google Drive API key here (Google Cloud Console > Enable Drive API > Credentials > API key). Folder must be shared as Anyone with the link: Viewer. */
 /* Sign-ups: endpoint is a form/Apps Script link that stores them; whatsappInvite is your WhatsApp group link. */
 const COMMUNITY={endpoint:'',whatsappInvite:''};
 
@@ -319,8 +319,9 @@ function drawRail(){let set=GI.slice();while(set.length<8||set.length%2)set=set.
 drawRail();
 async function loadGallery(){if(!GALLERY.folderId||!GALLERY.apiKey)return;
  try{const q=`'${GALLERY.folderId}' in parents and mimeType contains 'image/' and trashed=false`,r=await fetch('https://www.googleapis.com/drive/v3/files?q='+encodeURIComponent(q)+'&fields=files(id,name)&pageSize=100&orderBy=createdTime%20desc&key='+GALLERY.apiKey),d=await r.json();
+  if(d.error)console.warn('FOG gallery: Google Drive says',d.error.code,d.error.message,JSON.stringify(d.error.errors||d.error.details||''));else if(!d.files||!d.files.length)console.warn('FOG gallery: folder returned 0 images. Check it is public and the photos are directly inside it (not in a sub-folder).');
   if(d.files&&d.files.length){const k=d.files.map(f=>f.id+f.name).join('|');if(k===GK)return;GK=k;
-   GI=d.files.map(f=>{const m=f.name.replace(/\.[^.]+$/,'').split(/\s+-\s+/);return{n:m[0],t:/celeb/i.test(m[1]||'')?'Celebrity':'Customer',w:m[2]||'',u:'https://drive.google.com/thumbnail?id='+f.id+'&sz=w900'}});drawRail()}}catch(e){}}
+   GI=d.files.map(f=>{const m=f.name.replace(/\.[^.]+$/,'').split(/\s+-\s+/);return{n:m[0],t:/celeb/i.test(m[1]||'')?'Celebrity':'Customer',w:m[2]||'',u:'https://drive.google.com/thumbnail?id='+f.id+'&sz=w900'}});drawRail()}}catch(e){console.warn('FOG gallery: request failed (blocked by network, CSP or ad blocker?)',e)}}
 loadGallery();setInterval(loadGallery,600000);
 
 /* ---------- sign-up ---------- */
