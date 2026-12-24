@@ -83,14 +83,14 @@ h2{font-size:clamp(30px,3.8vw,52px);line-height:1;margin-top:10px}
 @media(max-width:860px){.cm{grid-template-columns:1fr}}
 /* footer */
 footer{margin-top:100px;border-top:1px solid var(--line);background:var(--panel);padding-block:56px 28px}
-.fg{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px}
+.fg{display:flex;justify-content:space-between;flex-wrap:wrap;gap:36px clamp(36px,7vw,110px)}.fg>div:first-child{flex:1 1 300px}
 .fg .logo{height:64px;justify-self:start;margin-bottom:14px}
 .fg p{margin:0;color:var(--mute);max-width:34ch;font-size:14px}
 .fg h4{margin:0 0 14px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;font-weight:500;color:var(--mute)}
 .fg a{display:block;color:var(--ink);text-decoration:none;font-size:14px;padding:3px 0}
 .fg a:hover{color:var(--mute)}
 .legal{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);color:var(--mute);font-size:12.5px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-@media(max-width:800px){.fg{grid-template-columns:1fr 1fr}.fg>div:first-child{grid-column:1/-1}}
+@media(max-width:800px){.fg>div:first-child{flex-basis:100%}}
 /* overlays: bag, product popup, checkout */
 .ov{position:fixed;inset:0;background:rgba(10,9,7,.55);z-index:70;display:none}.ov.on{display:block}
 .drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--bg);z-index:80;transform:translateX(105%);transition:transform .35s;display:flex;flex-direction:column;padding:max(20px,env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) max(20px,env(safe-area-inset-bottom,0px)) 20px}
@@ -139,18 +139,18 @@ footer{margin-top:100px;border-top:1px solid var(--line);background:var(--panel)
 </style>
 
 <header><div class="w hd">
-<nav><a href="#collection">New collection</a><a href="#gallery">Gallery</a><a href="#join">Join</a></nav>
+<nav><a href="#collection" hidden>New collection</a><a href="#gallery">Gallery</a><a href="#join">Join</a></nav>
 <a class="logo" href="#top" aria-label="FOG Originals home"></a>
-<button class="cartbtn" id="cartBtn" aria-label="Open bag">Bag (<span id="cc">0</span>)</button>
+<button class="cartbtn" id="cartBtn" hidden aria-label="Open bag">Bag (<span id="cc">0</span>)</button>
 </div></header>
 
 <main id="top">
 <div class="hv" id="hv"><span class="sl">Hero video</span><h1 class="mega">FOG ORIGINALS</h1><div class="vc" id="vc" hidden><button id="vs">Sound on</button><button id="vp">Pause</button></div></div>
 <div class="w" style="padding-top:26px">
-<div class="intro"><p>Limited-edition luxury streetwear, styled by FOG in Lagos.</p><div class="btns"><a class="btn" href="#collection">Shop the new collection</a><a class="btn o" href="#join">Join the community</a></div></div>
+<div class="intro"><p>Limited-edition luxury streetwear, styled by FOG in Lagos.</p><div class="btns"><a class="btn" href="#collection" hidden>Shop the new collection</a><a class="btn o" href="#join">Join the community</a></div></div>
 </div>
 
-<section id="collection"><div class="w">
+<section id="collection" hidden><div class="w">
 <div class="sh"><div><div class="eb gold">Just landed</div><h2>The new <em>collection</em></h2></div><div class="eb">Four pieces &nbsp;·&nbsp; Limited stock</div></div>
 <div class="coll" id="coll"></div>
 <p class="cstat" id="cstat" role="status"></p>
@@ -165,7 +165,7 @@ footer{margin-top:100px;border-top:1px solid var(--line);background:var(--panel)
 <div><div class="eb gold">FOG Community</div><h2>Get in <em>first</em></h2>
 <p>Join the FOG community for the latest drops and FOG VIP curated looks, sent to your inbox and WhatsApp before they go public.</p>
 <ul class="perks"><li>Early access to new drops and restocks</li><li>FOG VIP curated looks from our stylists</li><li>Members-only events and private sales</li></ul></div>
-<form class="cf" id="cf" novalidate>
+<form class="cf" id="cf" data-quiq-ignore novalidate>
 <label><span class="eb">Name</span><input id="cfn" type="text" autocomplete="name"></label>
 <label><span class="eb">Email</span><input id="cfe" type="email" autocomplete="email" required></label>
 <label><span class="eb">WhatsApp number</span><input id="cfw" type="tel" autocomplete="tel" placeholder="+234 801 234 5678" required></label>
@@ -180,11 +180,11 @@ footer{margin-top:100px;border-top:1px solid var(--line);background:var(--panel)
 <footer><div class="w">
 <div class="fg">
 <div><a class="logo" href="#top" aria-label="FOG Originals home"></a><p>Limited-edition luxury streetwear, styled in Lagos.</p></div>
-<div><h4>Explore</h4><a href="#collection">New collection</a><a href="#gallery">Gallery</a><a href="#join">Join the community</a></div>
-<div><h4>Help</h4><a href="#">Shipping and returns</a><a href="#">Size guide</a><a href="#">Contact</a></div>
-<div><h4>Follow</h4><a href="#">Instagram</a><a href="#">TikTok</a><a href="#">WhatsApp</a></div>
+<div><h4>Explore</h4><a href="#collection" hidden>New collection</a><a href="#gallery">Gallery</a><a href="#join">Join the community</a></div>
+<div id="fcontact" hidden><h4>Contact</h4></div>
+<div id="ffollow" hidden><h4>Follow</h4></div>
 </div>
-<div class="legal"><span>&copy; <span id="yr"></span> FOG Originals</span><span>Prototype storefront</span></div>
+<div class="legal"><span>&copy; <span id="yr"></span> FOG Originals. All rights reserved.</span><span>Lagos, Nigeria</span></div>
 </div></footer>
 
 <div class="ov" id="ov"></div>
@@ -215,6 +215,12 @@ const HERO_CLOUD={cloud:'v87nlk9h',clips:[]};
 const GALLERY={folderId:'1RT7iJvIp_3E6NIbRihV77gsWsUE64I79',apiKey:'AIzaSyCXhW8dn_Zby5VpVb4vkPm_uf8n4UCdDqE'}; /* apiKey: paste a Google Drive API key here (Google Cloud Console > Enable Drive API > Credentials > API key). Folder must be shared as Anyone with the link: Viewer. */
 /* Sign-ups: endpoint is a form/Apps Script link that stores them; whatsappInvite is your WhatsApp group link. */
 const COMMUNITY={endpoint:'',whatsappInvite:''};
+/* QuiQSol: paste the key from Website IQ > Website forms. Each sign-up then becomes a lead in the CRM. The switch "Capture forms on my website" must be on there. */
+const QUIQSOL_KEY='';
+if(QUIQSOL_KEY){const q=document.createElement('script');q.async=true;q.src='https://api.quiqsol.com/public/v1/capture/capture.js?k='+encodeURIComponent(QUIQSOL_KEY);document.body.append(q)}
+/* Footer links: paste full links (https://...) and your email address. Anything left empty is not shown. */
+const FOOTER={email:'',whatsapp:'',instagram:'',tiktok:''};
+[['#fcontact','Email',FOOTER.email&&'mailto:'+FOOTER.email],['#fcontact','WhatsApp',FOOTER.whatsapp],['#ffollow','Instagram',FOOTER.instagram],['#ffollow','TikTok',FOOTER.tiktok]].forEach(([box,label,url])=>{if(!url)return;const a=document.createElement('a');a.href=url;a.textContent=label;if(!url.startsWith('mailto:')){a.target='_blank';a.rel='noopener'}$(box).append(a);$(box).hidden=false});
 
 /* ---------- hero video ---------- */
 const setHH=()=>document.documentElement.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px');setHH();addEventListener('resize',setHH);addEventListener('load',setHH);
@@ -238,7 +244,7 @@ dp(4,'G-Shock','GA-2100 Series',420000,['One size'],['Black','Sand'],'Sample pro
 const FRAG='fragment P on Product{id title vendor description options{name values} images(first:6){nodes{url}} variants(first:100){nodes{id title availableForSale price{amount currencyCode} selectedOptions{name value}}}}';
 async function sf(q,vars){const r=await fetch('https://'+SHOPIFY.domain+'/api/2025-01/graphql.json',{method:'POST',headers:{'Content-Type':'application/json','X-Shopify-Storefront-Access-Token':SHOPIFY.token},body:JSON.stringify({query:q,variables:vars||{}})}),j=await r.json();if(j.errors)throw new Error(JSON.stringify(j.errors));return j.data}
 const norm=p=>({id:p.id,title:p.title,vendor:p.vendor,desc:p.description,images:p.images.nodes.map(i=>i.url),options:p.options.filter(o=>!(o.name==='Title'&&o.values.length===1)),variants:p.variants.nodes.map(v=>({id:v.id,title:v.title,avail:v.availableForSale,amount:v.price.amount,cur:v.price.currencyCode,opts:Object.fromEntries(v.selectedOptions.map(o=>[o.name,o.value]))}))});
-const showColl=on=>{document.querySelectorAll('#collection,a[href="#collection"]').forEach(e=>e.hidden=!on)};
+const showColl=on=>{document.querySelectorAll('#collection,a[href="#collection"],#cartBtn').forEach(e=>e.hidden=!on)};
 async function loadShop(){if(!live())return;
  showColl(false);
  try{let list;
@@ -250,7 +256,8 @@ const imBox=(u,alt)=>`<div class="im"><span class="sl">Image</span>${u?`<img src
 const fromPrice=p=>{const a=p.variants.map(v=>+v.amount),lo=Math.min(...a);return (Math.max(...a)>lo?'From ':'')+money(lo,p.variants[0].cur)};
 function drawColl(){$('#coll').innerHTML=PRODUCTS.slice(0,4).map((p,i)=>`<div class="pc" data-i="${i}">${imBox(p.images[0],p.title)}<span class="eb">${esc(p.vendor)}</span><span class="pt">${esc(p.title)}</span><button class="btn" data-i="${i}">Buy now</button></div>`).join('')}
 $('#coll').onclick=e=>{const b=e.target.closest('[data-i]');if(b)openProduct(+b.dataset.i)};
-if(live())showColl(false);else drawColl();loadShop();
+/* Products, shop links and the bag stay hidden until SHOPIFY is filled in, then appear by themselves. */
+showColl(false);loadShop();
 
 /* ---------- popups ---------- */
 function ovSync(){const m=$('#modal').classList.contains('on'),d=$('#drawer').classList.contains('on');$('#ov').classList.toggle('on',m||d);$('#ov').style.zIndex=m?85:'';document.body.style.overflow=m||d?'hidden':''}
@@ -325,17 +332,79 @@ async function loadGallery(){if(!GALLERY.folderId||!GALLERY.apiKey)return;
 loadGallery();setInterval(loadGallery,600000);
 
 /* ---------- sign-up ---------- */
+/* The button stays off until QUIQSOL_KEY or COMMUNITY.endpoint is filled in, then works by itself. */
+const joinOn=()=>!!(QUIQSOL_KEY||COMMUNITY.endpoint);
+$('#cf button').disabled=!joinOn();
 $('#cf').onsubmit=async e=>{
- e.preventDefault();const st=$('#cfs'),em=$('#cfe').value.trim(),wa=$('#cfw').value.replace(/[\s()-]/g,'');
+ e.preventDefault();if(!joinOn())return;const st=$('#cfs'),em=$('#cfe').value.trim(),wa=$('#cfw').value.replace(/[\s()-]/g,'');
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){st.textContent='Enter a valid email address.';$('#cfe').focus();return}
  if(!/^\+?\d{8,15}$/.test(wa)){st.textContent='Enter your WhatsApp number with country code, for example +2348012345678.';$('#cfw').focus();return}
  const rec={name:$('#cfn').value.trim(),email:em,whatsapp:wa,drops:$('#cfd').checked,vip:$('#cfv').checked,at:new Date().toISOString()};
  st.textContent='Sending...';
- try{if(COMMUNITY.endpoint)await fetch(COMMUNITY.endpoint,{method:'POST',mode:'no-cors',body:JSON.stringify(rec)});
-  else{try{const l=JSON.parse(localStorage.getItem('fogcomm')||'[]');l.push(rec);localStorage.setItem('fogcomm',JSON.stringify(l))}catch(x){}}}
+ try{if(QUIQSOL_KEY)QuiqCapture.send('FOG Community',{Name:rec.name,Email:em,Phone:wa,'Latest drops':rec.drops?'Yes':'No','FOG VIP curated looks':rec.vip?'Yes':'No'}); /* throws if QuiQSol did not load, so the visitor is asked to retry */
+  if(COMMUNITY.endpoint)await fetch(COMMUNITY.endpoint,{method:'POST',mode:'no-cors',body:JSON.stringify(rec)});
+  else if(!QUIQSOL_KEY){try{const l=JSON.parse(localStorage.getItem('fogcomm')||'[]');l.push(rec);localStorage.setItem('fogcomm',JSON.stringify(l))}catch(x){}}}
  catch(x){st.textContent='We could not send that. Please try again.';return}
- $('#cf').innerHTML=`<div class="eb gold">You are in</div><h3 style="font-size:28px;margin:10px 0">Welcome to the FOG community.</h3><p style="color:var(--mute);margin:0 0 18px">${COMMUNITY.endpoint?'Watch your inbox and WhatsApp for the next drop and FOG VIP curated looks.':'Demo only: this sign-up is saved on this device until a form link is connected.'}</p>${COMMUNITY.whatsappInvite?`<a class="btn" href="${esc(COMMUNITY.whatsappInvite)}" target="_blank" rel="noopener">Join the WhatsApp group</a>`:''}`};
+ $('#cf').innerHTML=`<div class="eb gold">You are in</div><h3 style="font-size:28px;margin:10px 0">Welcome to the FOG community.</h3><p style="color:var(--mute);margin:0 0 18px">${QUIQSOL_KEY||COMMUNITY.endpoint?'Watch your inbox and WhatsApp for the next drop and FOG VIP curated looks.':'Demo only: this sign-up is saved on this device until a form link is connected.'}</p>${COMMUNITY.whatsappInvite?`<a class="btn" href="${esc(COMMUNITY.whatsappInvite)}" target="_blank" rel="noopener">Join the WhatsApp group</a>`:''}`};
 renderCart();
+</script>
+
+<!-- QuiQSol popup form -->
+<script>
+(function () {
+  function qm(){var T=['utm_source','utm_medium','utm_campaign','utm_term','utm_content','utm_adset','ad_id','gclid','gbraid','wbraid','fbclid','ttclid','msclkid','li_fat_id','twclid','sccid','epik'],S,L,q=new URLSearchParams(location.search),u={},t=0,e=encodeURIComponent;function g(s,k){try{return s.getItem(k)}catch(x){return null}}function p(s,k,v){try{s.setItem(k,v)}catch(x){}}try{S=sessionStorage;L=localStorage}catch(x){return ''}T.forEach(function(k){var v=q.get(k);if(v){u[k]=v;t=1}});if(t){p(S,'_aiq_utm',JSON.stringify(u));p(S,'_aiq_land',location.href)}if(g(S,'_aiq_ref')===null)p(S,'_aiq_ref',document.referrer||'');if(g(S,'_aiq_land')===null)p(S,'_aiq_land',location.href);if(g(L,'_aiq_ft')===null)p(L,'_aiq_ft',JSON.stringify({p:location.href,r:document.referrer||'',t:u,at:Date.now()}));return '&qs_vid='+e(g(L,'_aiq_vid')||'')+'&qs_land='+e(g(S,'_aiq_land')||'')+'&qs_ref='+e(g(S,'_aiq_ref')||'')+'&qs_utm='+e(g(S,'_aiq_utm')||'')+'&qs_ft='+e(g(L,'_aiq_ft')||'')}
+  qm();
+  var WIDGET_KEY = "93e66a6ac2c47b821ff08a62";
+  var API_BASE = "https://api.quiqsol.com/public/v1/popup-forms";
+  var WIDGET_ORIGIN = "https://app.quiqsol.com";
+  var STORAGE_KEY = "_aiq_pf_" + WIDGET_KEY;
+
+  function matchesUrl(href, patterns) {
+    return (patterns || []).some(function (p) { return href.indexOf(p) !== -1; });
+  }
+
+  fetch(API_BASE + "/" + WIDGET_KEY + "/config").then(function (r) { return r.ok ? r.json() : null; }).then(function (config) {
+    if (!config) return;
+    if (config.targeting.pages === "SPECIFIC" && !matchesUrl(location.href, config.targeting.urls)) return;
+    if (config.frequency.showOnce) {
+      var last = localStorage.getItem(STORAGE_KEY);
+      if (last && Date.now() - parseInt(last, 10) < config.frequency.cooldownDays * 86400000) return;
+    }
+
+    function show() {
+      try { localStorage.setItem(STORAGE_KEY, String(Date.now())); } catch (e) {}
+      var iframe = document.createElement("iframe");
+      iframe.src = WIDGET_ORIGIN + "/pf/" + WIDGET_KEY + "?qs_page=" + encodeURIComponent(location.href.split("#")[0]) + qm();
+      iframe.title = "Popup form";
+      iframe.style.cssText = "position:fixed;inset:0;width:100%;height:100%;border:none;z-index:2147483000;background:transparent;";
+      document.body.appendChild(iframe);
+      fetch(API_BASE + "/" + WIDGET_KEY + "/impression", { method: "POST" }).catch(function () {});
+      window.addEventListener("message", function (e) {
+        if (!e.data || e.data.source !== "aurora-popup-form") return;
+        if (e.data.type === "close") iframe.remove();
+      });
+    }
+
+    if (config.trigger.type === "IMMEDIATE") show();
+    else if (config.trigger.type === "DELAY") setTimeout(show, config.trigger.delaySeconds * 1000);
+    else if (config.trigger.type === "SCROLL") {
+      var scrollFired = false;
+      window.addEventListener("scroll", function () {
+        if (scrollFired) return;
+        var max = document.body.scrollHeight - window.innerHeight;
+        var pct = max > 0 ? (window.scrollY / max) * 100 : 100;
+        if (pct >= config.trigger.scrollPercent) { scrollFired = true; show(); }
+      });
+    } else if (config.trigger.type === "EXIT_INTENT") {
+      var exitFired = false;
+      document.addEventListener("mouseout", function (e) {
+        if (exitFired || e.clientY > 0) return;
+        exitFired = true;
+        show();
+      });
+    }
+  }).catch(function () {});
+})();
 </script>
 
 </body></html>
